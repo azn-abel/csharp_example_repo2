@@ -1,12 +1,29 @@
 ﻿namespace CsCodeExample;
 
+/// <summary>
+/// Defines an interface for initializing objects with an array of objects.
+/// </summary>
 public interface InitInterface
 {
+    /// <summary>
+    /// Initializes the implementing object using the provided array of objects.
+    /// </summary>
+    /// <param name="array">An array of objects used for initialization.</param>
     void Init(object[] array);
 }
 
+/// <summary>
+/// A generic class that provides functionality to create and initialize a list of objects
+/// of type T, where T implements the InitInterface.
+/// </summary>
+/// <typeparam name="T">The type of objects that implement InitInterface.</typeparam>
 public class GenericTest<T> where T : InitInterface, new()
 {
+    /// <summary>
+    /// Runs the generic test by creating a list of T, initializing an instance of T,
+    /// and adding it to the list.
+    /// </summary>
+    /// <returns>A list of initialized objects of type T.</returns>
     public static List<T> Run()
     {
         List<T> list = new List<T>();
@@ -17,20 +34,40 @@ public class GenericTest<T> where T : InitInterface, new()
     }
 }
 
+/// <summary>
+/// A class that implements the InitInterface and provides an integer property X.
+/// </summary>
 public class A : InitInterface
 {
+    /// <summary>
+    /// Gets or sets the integer value of X.
+    /// </summary>
     public int X { get; set; }
 
+    /// <summary>
+    /// Initializes the object using the provided array of objects.
+    /// </summary>
+    /// <param name="array">An array of objects used for initialization.</param>
     public void Init(object[] array)
     {
         X = (int)array[0];
     }
 }
 
+/// <summary>
+/// A class that implements the InitInterface and provides a double property Y.
+/// </summary>
 public class B : InitInterface
 {
+    /// <summary>
+    /// Gets or sets the double value of Y.
+    /// </summary>
     public double Y { get; set; }
 
+    /// <summary>
+    /// Initializes the object using the provided array of objects.
+    /// </summary>
+    /// <param name="array">An array of objects used for initialization.</param>
     public void Init(object[] array)
     {
         Y = (double)array[0];
